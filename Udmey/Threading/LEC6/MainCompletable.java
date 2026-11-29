@@ -1,7 +1,7 @@
 package Threading.LEC6;
 
 import java.util.concurrent.CompletableFuture;
-import java.util.concurrent.CompletionStage;
+
 
 public class MainCompletable {
 
@@ -23,69 +23,69 @@ public class MainCompletable {
     public static void main(String[] args)  throws Exception {
         
         //Thenapply vs thenApplyAsync++++++++++++++++++++++++++++++++++++++++++++
-//         CompletableFuture<String> cf1 = CompletableFuture.supplyAsync(() ->{sleep(500); log("SupplyAsync");return "java";})
-//         .thenApply(s ->{log("thenApply   "); return s.toUpperCase();});
+        CompletableFuture<String> cf1 = CompletableFuture.supplyAsync(() ->{sleep(500); log("SupplyAsync");return "java";})
+        .thenApply(s ->{log("thenApply   "); return s.toUpperCase();});
      
-//         System.out.println("Result: " + cf1.get());
+        System.out.println("Result: " + cf1.get());
 
-//         System.out.println("---------------------");
+        System.out.println("---------------------");
 
-//         CompletableFuture<String> cf2 = CompletableFuture
-//            .supplyAsync(() -> {sleep(500); log("supplyAsync"); return "Java";})
-//            .thenApplyAsync(s ->{log("thenApplyAsync"); return s.toUpperCase();});
+        CompletableFuture<String> cf2 = CompletableFuture
+           .supplyAsync(() -> {sleep(500); log("supplyAsync"); return "Java";})
+           .thenApplyAsync(s ->{log("thenApplyAsync"); return s.toUpperCase();});
 
-//             System.out.println("Result: " + cf2.get());
+            System.out.println("Result: " + cf2.get());
 
 //    //+++++++++++Already completed future+++++++++++++++++++
 
-//    CompletableFuture<String> done = CompletableFuture.completedFuture("Java");
+   CompletableFuture<String> done = CompletableFuture.completedFuture("Java");
 
-//    done.thenApply(s ->{log("thenApply    "); return s;});
+   done.thenApply(s ->{log("thenApply    "); return s;});
 
-//    done.thenApplyAsync(s ->{log("thenApplyAsync"); return s;});
+   done.thenApplyAsync(s ->{log("thenApplyAsync"); return s;});
    
    
 //    //+++++++++++++thenAccept vs thenAcceptAsync
-//    System.out.println("++++++++++++++++ thenAccept vs thenAcceptAsync+++++++++");
-//    CompletableFuture<Void> a1 = CompletableFuture
-//        .supplyAsync(() ->{sleep(500); log("supplyAsync"); return "Order-101";})
-//        .thenAccept(r -> log("thenAccept      printing" + r));
-//     a1.get();
+   System.out.println("++++++++++++++++ thenAccept vs thenAcceptAsync+++++++++");
+   CompletableFuture<Void> a1 = CompletableFuture
+       .supplyAsync(() ->{sleep(500); log("supplyAsync"); return "Order-101";})
+       .thenAccept(r -> log("thenAccept      printing" + r));
+    a1.get();
 
-//     System.out.println("-------------------");
+    System.out.println("-------------------");
 
-//     CompletableFuture<Void> a2 = CompletableFuture
-//          .supplyAsync(() -> {sleep(500); log("supplyAsync"); return "Order-101";})
-//          .thenAcceptAsync(r ->log("thenAcceptAsync printing " + r) );
-//     a2.get();
+    CompletableFuture<Void> a2 = CompletableFuture
+         .supplyAsync(() -> {sleep(500); log("supplyAsync"); return "Order-101";})
+         .thenAcceptAsync(r ->log("thenAcceptAsync printing " + r) );
+    a2.get();
 
 
     //+++++++thenCompose VS thenComposeAsync++++++++++++++
 
-    // CompletableFuture<String> c1 = CompletableFuture.supplyAsync(() ->{sleep(500); log("getUser"); return "User123";}).thenCompose(user ->{
-    //     log("thenCompose function ");
-    //     return CompletableFuture.supplyAsync(() ->{
+    CompletableFuture<String> c1 = CompletableFuture.supplyAsync(() ->{sleep(500); log("getUser"); return "User123";}).thenCompose(user ->{
+        log("thenCompose function ");
+        return CompletableFuture.supplyAsync(() ->{
 
-    //         log("getOrders (inner)");
-    //         return "Orders of " + user;
-    //     });
-    // });
+            log("getOrders (inner)");
+            return "Orders of " + user;
+        });
+    });
 
-    // System.out.println("Result: " + c1.get());
+    System.out.println("Result: " + c1.get());
 
-    // System.out.println("----------------");
+    System.out.println("----------------");
 
-    // CompletableFuture<String> c2 = CompletableFuture.supplyAsync(() -> {sleep(500); log("getUser"); return "User123";})
-    // .thenComposeAsync(user ->{
-    //     log("thenComposerAsync function");
+    CompletableFuture<String> c2 = CompletableFuture.supplyAsync(() -> {sleep(500); log("getUser"); return "User123";})
+    .thenComposeAsync(user ->{
+        log("thenComposerAsync function");
 
-    //     return CompletableFuture.supplyAsync(() ->{
-    //         log("getOrders (inner)");
-    //         return "Orders of" + user;
-    //     });
-    // });
+        return CompletableFuture.supplyAsync(() ->{
+            log("getOrders (inner)");
+            return "Orders of" + user;
+        });
+    });
 
-    // System.out.println("Result: " + c2.get());
+    System.out.println("Result: " + c2.get());
 
     // +++++++++++++++++++++thenCombine VS thenCombineAsync++++++++++++++++++++
 
